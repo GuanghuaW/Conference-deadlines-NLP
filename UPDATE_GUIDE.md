@@ -69,10 +69,15 @@ file should still be corrected at the next update.
 
 ## Moving to the next edition
 
-Switch an entry to the following year when either is true:
+Every entry follows its venue from one edition to the next, year after year; nothing on
+the page is tied to a particular year. Switch an entry to the next edition when any of
+these is true:
 
-- the tracked edition's conference has ended, or
-- its deadline has passed and the next edition's deadline or dates are officially announced.
+- the tracked edition's conference has ended;
+- its deadline has passed and the next edition's deadline or dates are officially announced;
+- its `status` is `none` (no edition in the tracked year) and anything about the next
+  edition is officially announced: dates, city or call. Biennial venues skip straight to
+  the year they are next held.
 
 Then set `edition` to the new year, fill in what is known, set every unknown date to
 `null`, set `status` to `open` or `tba`, and keep one sentence about the edition you are
