@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference deadlines</title>
+<meta name="description" content="Submission deadlines, conference dates and locations for 50 venues in NLP, AI, machine learning, vision, multimedia, retrieval and HCI. Re-checked every Monday.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/fonts/stix-two-text-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"STIX Two Text";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/stix-two-text-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"STIX Two Text";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/stix-two-text-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"STIX Two Text";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/stix-two-text-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
+
+/* Paper, ink and one highlighter. The yellow is only ever used on dates that are close. */
+:root{
+  --paper:#ffffff;
+  --ink:#14213d;
+  --graphite:#55607a;
+  --rule:#d8dde8;
+  --wash:#f2f4f9;
+  --mark:#ffe45c;
+  --mark-ink:#14213d;
+  --open:#17794a;
+  --commit:#2553c2;
+  --serif:"STIX Two Text","Times New Roman",Times,serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0e1730;
+    --ink:#e8ecf7;
+    --graphite:#a2adc6;
+    --rule:#2b3759;
+    --wash:#152144;
+    --mark:#f2d24b;
+    --mark-ink:#14213d;
+    --open:#62d39b;
+    --commit:#93b4ff;
+  }
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--commit);outline-offset:2px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{max-width:1480px;margin:0 auto;padding:clamp(20px,4vw,56px)}
+
+/* Masthead */
+.masthead{margin-bottom:clamp(36px,5vw,64px)}
+.masthead h1{font:600 clamp(2.6rem,7vw,4.5rem)/1.02 var(--serif);letter-spacing:-.015em;margin:0 0 .35em}
+.now{font:400 clamp(1.25rem,2.4vw,1.6rem)/1.3 var(--serif);margin:0 0 .6em;max-width:34em}
+.about{margin:0;color:var(--graphite);max-width:68ch}
+
+h2{font:600 1.5rem/1.2 var(--serif);margin:0 0 14px}
+
+/* Due next: a month-by-month agenda */
+.agenda{margin-bottom:clamp(40px,6vw,72px)}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 32px;border-top:2px solid var(--ink);padding-top:20px}
+.month h3{font:italic 400 1.125rem/1.2 var(--serif);color:var(--graphite);margin:0 0 12px}
+.month ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.day{display:grid;grid-template-columns:2.5rem 1fr;gap:10px;align-items:baseline}
+.day .num{font:600 1.5rem/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums;text-align:right;padding:1px 5px 0;justify-self:end}
+.day.soon .num{background:linear-gradient(100deg,transparent 0 6%,var(--mark) 6% 94%,transparent 94%);color:var(--mark-ink)}
+.day ul{list-style:none;margin:0;padding:0}
+.day li{line-height:1.4}
+.day a{font-weight:700;text-decoration:none}
+.day a:hover{text-decoration:underline}
+.kind{color:var(--graphite)}
+.none-open{margin:0;color:var(--graphite)}
+
+/* All venues */
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:0 0 10px}
+.search{flex:1 1 220px;max-width:320px}
+.search input{width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--graphite);border-radius:4px;padding:8px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.9rem;line-height:1.3;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip .n{color:var(--graphite);margin-left:5px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.75}
+.sort{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--graphite)}
+.sort select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--graphite);border-radius:4px;padding:6px 8px}
+.count{margin:0 0 6px;color:var(--graphite);font-size:.85rem;min-height:1.3em}
+
+table{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.4}
+thead th{position:sticky;top:0;z-index:1;background:var(--paper);text-align:left;font-weight:400;font-size:.85rem;color:var(--graphite);padding:10px 12px 8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+tbody td{padding:14px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:hover{background:var(--wash)}
+tbody tr{scroll-margin-top:64px}
+
+.c-rank{color:var(--graphite);font-variant-numeric:tabular-nums;width:2.6rem}
+.c-venue{min-width:12.5rem;max-width:21rem}
+.short{font:600 1.15rem/1.25 var(--serif)}
+.edition{color:var(--graphite);font-size:.85rem;margin-left:7px}
+.full{display:block;color:var(--graphite);font-size:.85rem;margin-top:2px}
+.c-ccf,.c-icore{white-space:nowrap}
+.c-deadline{min-width:10rem}
+.c-deadline strong{font-weight:700;white-space:nowrap}
+.sub{display:block;color:var(--graphite);font-size:.85rem}
+.left{color:var(--ink)}
+.left.soon{background:var(--mark);color:var(--mark-ink);padding:0 4px}
+.muted{color:var(--graphite)}
+.status{white-space:nowrap}
+.dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.5em;background:var(--graphite)}
+.is-open .dot{background:var(--open)}
+.is-commitment .dot{background:var(--commit)}
+.is-tba .dot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--graphite)}
+.is-closed .dot,.is-none .dot{background:var(--rule)}
+.is-closed .c-deadline strong{font-weight:400;color:var(--graphite)}
+.is-closed .status,.is-none .status,.is-tba .status{color:var(--graphite)}
+.c-conf{min-width:10rem}
+.c-notes{color:var(--graphite);font-size:.87rem;min-width:13rem;max-width:32rem}
+tr.is-target .short{background:var(--mark);color:var(--mark-ink);padding:0 5px}
+.empty{color:var(--graphite);padding:24px 0}
+
+footer{margin-top:48px;padding-top:20px;border-top:2px solid var(--ink);color:var(--graphite);font-size:.9rem}
+footer p{margin:0 0 8px;max-width:78ch}
+
+/* Narrow screens: each venue becomes a stacked entry instead of a table row */
+@media (max-width:1180px){
+  table,tbody,tbody tr,tbody td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+  tbody tr:hover{background:transparent}
+  tbody td{padding:0;border:0;min-width:0;max-width:none;width:auto}
+  .c-rank{display:none}
+  .c-venue{grid-column:1/-1;order:1}
+  .c-deadline{order:2}
+  .c-status{order:3}
+  .c-conf{grid-column:1/-1;order:4}
+  .c-ccf{order:5}
+  .c-icore{order:6}
+  .c-notes{grid-column:1/-1;order:7}
+  tbody td[data-label]::before{content:attr(data-label);display:block;color:var(--graphite);font-size:.78rem;margin-bottom:1px}
+  .c-notes:empty{display:none}
+  .c-deadline strong,.status{white-space:normal}
+  .sort{margin-left:0}
+}
+/* In between: deadline, status, conference and ranks share one line under the venue */
+@media (min-width:640px) and (max-width:1180px){
+  tbody tr{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,.45fr) minmax(0,.45fr)}
+  .c-conf{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <h1>Conference deadlines</h1>
+    <p class="now" id="now" aria-live="polite">Loading dates…</p>
+    <p class="about">Fifty venues across NLP, AI, machine learning, vision, multimedia, retrieval and HCI. Every date is re-checked against the official call each Monday. Last checked <time id="checked">recently</time>.</p>
+  </header>
+
+  <section class="agenda" aria-labelledby="agenda-h">
+    <h2 id="agenda-h">Due next</h2>
+    <div class="months" id="agenda"></div>
+  </section>
+
+  <section class="ledger" aria-labelledby="ledger-h">
+    <h2 id="ledger-h">All venues</h2>
+    <div class="controls">
+      <label class="search"><span class="vh">Search venues</span><input id="q" type="search" placeholder="Search by venue or city" autocomplete="off"></label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+      <label class="sort">Sort by
+        <select id="sort">
+          <option value="rank">List order</option>
+          <option value="deadline">Soonest deadline</option>
+          <option value="conference">Conference date</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Venue</th>
+          <th scope="col">CCF</th>
+          <th scope="col">ICORE</th>
+          <th scope="col">Paper deadline</th>
+          <th scope="col">Status</th>
+          <th scope="col">Conference</th>
+          <th scope="col">Notes</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No venue matches. Clear the search or choose another status.</p>
+  </section>
+
+  <footer>
+    <p>Deadlines end at 23:59 Anywhere on Earth (UTC−12) unless a note says otherwise, and the day counts use that clock.</p>
+    <p>Ranks are ICORE 2026 and CCF 2026. CCF ranks for venues outside CCF's artificial intelligence category come from deadline trackers.</p>
+    <p>Calls change after they are posted. Confirm a date on the venue's own site before you plan around it.</p>
+    <p><a href="data/conferences.json">Data file</a> and <a href="CHANGELOG.md">change log</a>.</p>
+  </footer>
+</div>
+<noscript><p style="padding:0 24px 24px">This page needs JavaScript to show the dates. The raw data is in <a href="data/conferences.json">data/conferences.json</a>.</p></noscript>
+
+<script>
+(async () => {
+  const $ = (sel) => document.querySelector(sel);
+  const el = (tag, attrs, ...kids) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v; else node.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) {
+      if (kid == null || kid === false) continue;
+      node.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    }
+    return node;
+  };
+
+  /* Dates are plain YYYY-MM-DD strings. "Today" is read on the Anywhere-on-Earth clock (UTC-12). */
+  const DAY = 86400000;
+  const parse = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const todayAoE = () => new Date(Date.now() - 12 * 3600 * 1000).toISOString().slice(0, 10);
+  const fFull = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const fShort = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const fMonth = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const full = (iso) => fFull.format(parse(iso));
+  const short = (iso) => fShort.format(parse(iso));
+  const range = (a, b) => {
+    if (a === b) return full(a);
+    const A = new Date(parse(a)), B = new Date(parse(b));
+    if (A.getUTCFullYear() !== B.getUTCFullYear()) return full(a) + '–' + full(b);
+    if (A.getUTCMonth() === B.getUTCMonth()) return short(a) + '–' + B.getUTCDate() + ', ' + B.getUTCFullYear();
+    return short(a) + '–' + short(b) + ', ' + B.getUTCFullYear();
+  };
+  const daysUntil = (iso, today) => Math.round((parse(iso) - parse(today)) / DAY);
+  const leftText = (n) => n === 0 ? 'due today' : n === 1 ? 'due tomorrow' : n + ' days left';
+  const SOON = 14;
+
+  let data;
+  try {
+    data = window.__DATA__ || await (await fetch('data/conferences.json', { cache: 'no-cache' })).json();
+  } catch (err) {
+    $('#now').textContent = 'The date file did not load. Reload the page, or open data/conferences.json directly.';
+    return;
+  }
+
+  const today = todayAoE();
+  /* A call that was open at the last check closes by itself once its date has passed. */
+  const effective = (c) => {
+    if (c.status === 'open' && c.deadline && c.deadline < today) return 'closed';
+    if (c.status === 'commitment' && c.commitment_deadline && c.commitment_deadline < today) return 'closed';
+    return c.status;
+  };
+  const list = data.conferences.slice().sort((a, b) => a.rank - b.rank);
+  for (const c of list) c._eff = effective(c);
+
+  /* ---------- Masthead ---------- */
+  if (data.last_checked) {
+    const t = $('#checked');
+    t.textContent = full(data.last_checked);
+    t.setAttribute('datetime', data.last_checked);
+  }
+  $('#ledger-h').textContent = 'All ' + list.length + ' venues';
+
+  /* ---------- Due next ---------- */
+  const items = [];
+  for (const c of list) {
+    if (c._eff === 'open') {
+      if (c.abstract_deadline && c.abstract_deadline >= today) items.push({ date: c.abstract_deadline, c, kind: 'abstract' });
+      items.push({ date: c.deadline, c, kind: c.abstract_deadline ? 'paper' : '' });
+    } else if (c._eff === 'commitment') {
+      items.push({ date: c.commitment_deadline, c, kind: 'commitment' });
+    }
+  }
+  items.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.c.rank - b.c.rank);
+
+  const openCount = list.filter((c) => c._eff === 'open' || c._eff === 'commitment').length;
+  if (items.length) {
+    const n = daysUntil(items[0].date, today);
+    const when = n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
+    $('#now').textContent = openCount + (openCount === 1 ? ' call is' : ' calls are') + ' open. The nearest date is ' + short(items[0].date) + ', ' + when + '.';
+  } else {
+    $('#now').textContent = 'No call is open right now.';
+  }
+
+  const state = { q: '', status: 'all', sort: 'rank', target: (location.hash || '').replace(/^#v-/, '') || null };
+
+  const agenda = $('#agenda');
+  const months = new Map();
+  for (const it of items) {
+    const key = it.date.slice(0, 7);
+    if (!months.has(key)) months.set(key, new Map());
+    const days = months.get(key);
+    if (!days.has(it.date)) days.set(it.date, []);
+    days.get(it.date).push(it);
+  }
+  if (!items.length) {
+    agenda.append(el('p', { class: 'none-open' }, 'No call is open right now. A venue appears here as soon as its deadline is announced.'));
+  }
+  for (const [key, days] of months) {
+    const ol = el('ol');
+    for (const [date, its] of days) {
+      const n = daysUntil(date, today);
+      ol.append(el('li', { class: 'day' + (n <= SOON ? ' soon' : '') },
+        el('time', { class: 'num', datetime: date, title: full(date) + ', ' + leftText(n) }, Number(date.slice(8))),
+        el('ul', null, its.map((it) => el('li', null,
+          el('a', { href: '#v-' + it.c.id, 'data-venue': it.c.id }, it.c.short),
+          it.kind ? el('span', { class: 'kind' }, ' ' + it.kind) : null)))
+      ));
+    }
+    agenda.append(el('section', { class: 'month' }, el('h3', null, fMonth.format(parse(key + '-01'))), ol));
+  }
+
+  /* ---------- All venues ---------- */
+  const statusLabel = (c) => ({
+    open: 'Open', commitment: 'Commitment open', tba: 'Not announced', closed: 'Closed', none: 'No ' + c.edition + ' edition'
+  })[c._eff];
+
+  const leftSpan = (iso) => {
+    const n = daysUntil(iso, today);
+    return el('span', { class: 'left' + (n <= SOON ? ' soon' : '') }, leftText(n));
+  };
+
+  const venueCell = (c) => [
+    el('span', { class: 'short' }, c.url ? el('a', { href: c.url, rel: 'noopener' }, c.short) : c.short),
+    c._eff !== 'none' ? el('span', { class: 'edition' }, c.edition) : null,
+    el('span', { class: 'full' }, c.name)
+  ];
+
+  const deadlineCell = (c) => {
+    const e = c._eff;
+    if (e === 'none') return ['—'];
+    if (e === 'tba') return [el('span', { class: 'muted' }, 'Not announced')];
+    const out = [];
+    if (e === 'commitment') {
+      out.push(el('strong', null, 'Commit by ' + full(c.commitment_deadline)));
+      out.push(el('span', { class: 'sub' }, leftSpan(c.commitment_deadline)));
+      if (c.deadline) out.push(el('span', { class: 'sub' }, (c.deadline_note || 'Submission') + ' closed ' + short(c.deadline)));
+    } else {
+      out.push(el('strong', null, full(c.deadline)));
+      if (c.deadline_note) out.push(el('span', { class: 'sub' }, c.deadline_note));
+      if (e === 'open') {
+        if (c.abstract_deadline && c.abstract_deadline >= today) {
+          out.push(el('span', { class: 'sub' }, 'Abstract ' + short(c.abstract_deadline) + ', ', leftSpan(c.abstract_deadline)));
+        } else {
+          out.push(el('span', { class: 'sub' }, leftSpan(c.deadline)));
+        }
+      } else if (c.abstract_deadline) {
+        out.push(el('span', { class: 'sub' }, 'Abstract ' + short(c.abstract_deadline)));
+      }
+    }
+    if (c.notification && c.notification >= today) out.push(el('span', { class: 'sub' }, 'Decisions ' + full(c.notification)));
+    return out;
+  };
+
+  const confCell = (c) => {
+    if (c._eff === 'none') return ['—'];
+    const when = c.dates_text || (c.start && c.end ? range(c.start, c.end) : null);
+    return [
+      when ? el('span', null, when) : el('span', { class: 'muted' }, 'Dates not announced'),
+      el('span', { class: 'sub' }, c.location || 'Location not announced')
+    ];
+  };
+
+  const row = (c) => el('tr', { id: 'v-' + c.id, class: 'is-' + c._eff + (state.target === c.id ? ' is-target' : '') },
+    el('td', { class: 'c-rank' }, c.rank),
+    el('td', { class: 'c-venue' }, venueCell(c)),
+    el('td', { class: 'c-ccf', 'data-label': 'CCF' }, c.ccf || '—'),
+    el('td', { class: 'c-icore', 'data-label': 'ICORE' }, c.icore || '—'),
+    el('td', { class: 'c-deadline', 'data-label': 'Paper deadline' }, deadlineCell(c)),
+    el('td', { class: 'c-status', 'data-label': 'Status' }, el('span', { class: 'status' }, el('span', { class: 'dot', 'aria-hidden': 'true' }), statusLabel(c))),
+    el('td', { class: 'c-conf', 'data-label': 'Conference' }, confCell(c)),
+    el('td', { class: 'c-notes' }, c.notes || '')
+  );
+
+  const byRank = (a, b) => a.rank - b.rank;
+  const cmp = (x, y) => x < y ? -1 : x > y ? 1 : 0;
+  const nextDate = (c) => {
+    if (c._eff === 'open') return c.abstract_deadline && c.abstract_deadline >= today ? c.abstract_deadline : c.deadline;
+    if (c._eff === 'commitment') return c.commitment_deadline;
+    return null;
+  };
+  const group = (c) => c._eff === 'open' || c._eff === 'commitment' ? 0 : c._eff === 'tba' ? 1 : c._eff === 'closed' ? 2 : 3;
+  const sorters = {
+    rank: byRank,
+    deadline: (a, b) => {
+      const ga = group(a), gb = group(b);
+      if (ga !== gb) return ga - gb;
+      if (ga === 0) return cmp(nextDate(a), nextDate(b)) || byRank(a, b);
+      if (ga === 2) return cmp(b.deadline || '', a.deadline || '') || byRank(a, b);
+      return byRank(a, b);
+    },
+    conference: (a, b) => cmp(a.start || '9999', b.start || '9999') || byRank(a, b),
+    name: (a, b) => a.short.localeCompare(b.short, 'en', { sensitivity: 'base' })
+  };
+
+  const FILTERS = [['all', 'All'], ['open', 'Open'], ['commitment', 'Commitment open'], ['tba', 'Not announced'], ['closed', 'Closed'], ['none', 'No edition']];
+  const chips = $('#chips');
+  for (const [key, label] of FILTERS) {
+    const n = key === 'all' ? list.length : list.filter((c) => c._eff === key).length;
+    if (!n) continue;
+    chips.append(el('button', { type: 'button', class: 'chip', 'data-status': key, 'aria-pressed': key === 'all' ? 'true' : 'false' }, label, el('span', { class: 'n' }, n)));
+  }
+
+  const rows = $('#rows');
+  const draw = () => {
+    const q = state.q.trim().toLowerCase();
+    const shown = list
+      .filter((c) => state.status === 'all' || c._eff === state.status)
+      .filter((c) => !q || [c.short, c.name, c.location, c.notes].join(' ').toLowerCase().includes(q))
+      .sort(sorters[state.sort]);
+    rows.replaceChildren(...shown.map(row));
+    $('#empty').hidden = shown.length > 0;
+    $('#count').textContent = shown.length === list.length ? '' : 'Showing ' + shown.length + ' of ' + list.length;
+    for (const chip of chips.children) chip.setAttribute('aria-pressed', chip.dataset.status === state.status ? 'true' : 'false');
+  };
+
+  $('#q').addEventListener('input', (ev) => { state.q = ev.target.value; draw(); });
+  $('#sort').addEventListener('change', (ev) => { state.sort = ev.target.value; draw(); });
+  chips.addEventListener('click', (ev) => {
+    const chip = ev.target.closest('.chip');
+    if (!chip) return;
+    state.status = chip.dataset.status;
+    draw();
+  });
+
+  /* A click in "Due next" clears the filters so the venue is on the page, then marks its row. */
+  const show = (id, smooth) => {
+    state.q = ''; state.status = 'all'; state.target = id;
+    $('#q').value = '';
+    draw();
+    const tr = document.getElementById('v-' + id);
+    if (tr) tr.scrollIntoView({ block: 'center', behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  };
+  agenda.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[data-venue]');
+    if (!a) return;
+    ev.preventDefault();
+    history.replaceState(null, '', '#v-' + a.dataset.venue);
+    show(a.dataset.venue, true);
+  });
+
+  draw();
+  if (state.target) show(state.target, false);
+})();
+</script>
+</body>
+</html>
