@@ -1,0 +1,70 @@
+# Copies new conference dates into data/conferences.json every Monday and publishes them.
+# Nothing here needs a setting, a secret or another service: it runs on GitHub's own runners.
+name: Weekly update
+
+on:
+  schedule:
+    # Mondays at 09:17 UTC (early morning in New York). GitHub may start it a few hours late.
+    - cron: "17 9 * * 1"
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write # commit the updated files
+  pages: write    # ask GitHub Pages to rebuild the site
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get this site and the ccf-deadlines list
+        run: |
+          git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          git clone --depth 1 https://github.com/ccfddl/ccf-deadlines.git source
+
+      - name: Update the dates
+        working-directory: site
+        run: |
+          PY=python3
+          if ! python3 -c "import yaml" 2>/dev/null; then
+            python3 -m venv "$RUNNER_TEMP/venv"
+            "$RUNNER_TEMP/venv/bin/pip" install --quiet "pyyaml>=6,<7"
+            PY="$RUNNER_TEMP/venv/bin/python"
+          fi
+          "$PY" scripts/update.py --source ../source
+          "$PY" scripts/validate.py
+
+      - name: Commit and push
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/conferences.json data/sync-state.json CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed since the last run."
+          else
+            git commit --quiet -m "Weekly update $(date -u +%F)"
+            git push --quiet origin "HEAD:${GITHUB_REF_NAME}"
+            echo "Pushed: $(git log -1 --format='%h %s')"
+          fi
+
+      - name: Ask GitHub Pages to rebuild
+        run: |
+          if curl --fail --silent --show-error --output /dev/null --request POST \
+              --header "Authorization: Bearer ${GH_TOKEN}" \
+              --header "Accept: application/vnd.github+json" \
+              "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/pages/builds"; then
+            echo "GitHub Pages will rebuild the site in a minute or two."
+          else
+            echo "::notice::The rebuild request was not accepted (a build may already be running). The page shows the new dates after the next build."
+          fi
