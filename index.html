@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conference deadlines</title>
-<meta name="description" content="Submission deadlines, conference dates and locations for 50 venues in NLP, AI, machine learning, vision, multimedia, retrieval and HCI. Re-checked every Monday.">
+<meta name="description" content="Submission deadlines, conference dates and locations for 50 venues in NLP, AI, machine learning, vision, multimedia, retrieval and HCI. Updated automatically every Monday.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/fonts/stix-two-text-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -116,6 +116,8 @@ tbody tr{scroll-margin-top:64px}
 .is-closed .status,.is-none .status,.is-tba .status{color:var(--graphite)}
 .c-conf{min-width:10rem}
 .c-notes{color:var(--graphite);font-size:.87rem;min-width:13rem;max-width:32rem}
+.by-hand{display:block}
+.c-notes span + .by-hand{margin-top:4px}
 tr.is-target .short{background:var(--mark);color:var(--mark-ink);padding:0 5px}
 .empty{color:var(--graphite);padding:24px 0}
 
@@ -154,7 +156,7 @@ footer p{margin:0 0 8px;max-width:78ch}
   <header class="masthead">
     <h1>Conference deadlines</h1>
     <p class="now" id="now" aria-live="polite">Loading dates…</p>
-    <p class="about">Fifty venues across NLP, AI, machine learning, vision, multimedia, retrieval and HCI. Every date is re-checked against the official call each Monday. Last checked <time id="checked">recently</time>.</p>
+    <p class="about">Fifty venues across NLP, AI, machine learning, vision, multimedia, retrieval and HCI. Dates are copied every Monday from the community-maintained <a href="https://github.com/ccfddl/ccf-deadlines">ccf-deadlines</a> list. Last update <time id="checked">recently</time>.</p>
   </header>
 
   <section class="agenda" aria-labelledby="agenda-h">
@@ -196,7 +198,8 @@ footer p{margin:0 0 8px;max-width:78ch}
   </section>
 
   <footer>
-    <p>Deadlines end at 23:59 Anywhere on Earth (UTC−12) unless a note says otherwise, and the day counts use that clock.</p>
+    <p>A deadline shown as a date alone ends at 23:59 Anywhere on Earth (UTC−12). A deadline with its own clock shows the time and zone under the date. Day counts run to that exact moment.</p>
+    <p>Dates, cities and links come from <a href="https://github.com/ccfddl/ccf-deadlines">ccf-deadlines</a> (MIT licence), a list that volunteers keep up to date. Conference dates are usually the main-conference days. Rows marked “updated by hand” are not in that list and change only when someone edits them.</p>
     <p>Ranks are ICORE 2026 and CCF 2026. CCF ranks for venues outside CCF's artificial intelligence category come from deadline trackers.</p>
     <p>Calls change after they are posted. Confirm a date on the venue's own site before you plan around it.</p>
     <p><a href="data/conferences.json">Data file</a> and <a href="CHANGELOG.md">change log</a>.</p>
@@ -220,10 +223,18 @@ footer p{margin:0 0 8px;max-width:78ch}
     return node;
   };
 
-  /* Dates are plain YYYY-MM-DD strings. "Today" is read on the Anywhere-on-Earth clock (UTC-12). */
+  /* A deadline is either a plain date, which ends at 23:59 Anywhere on Earth (UTC-12), or a local
+     time with its UTC offset, such as 2027-03-05T14:00-08:00. Deadlines are compared as instants. */
   const DAY = 86400000;
-  const parse = (iso) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
-  const todayAoE = () => new Date(Date.now() - 12 * 3600 * 1000).toISOString().slice(0, 10);
+  const NOW = Date.now();
+  const day = (v) => v.slice(0, 10);
+  const parse = (iso) => { const [y, m, d] = day(iso).split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const at = (v) => v.length > 10 ? Date.parse(v) : parse(v) + DAY + DAY / 2;
+  const passed = (v) => at(v) <= NOW;
+  const clock = (v) => {
+    const m = v.length > 10 && /T(\d\d:\d\d)([+-])(\d\d):(\d\d)$/.exec(v);
+    return m ? m[1] + ' UTC' + (m[2] === '-' ? '\u2212' : '+') + Number(m[3]) + (m[4] === '00' ? '' : ':' + m[4]) : '';
+  };
   const fFull = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   const fShort = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const fMonth = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -236,7 +247,7 @@ footer p{margin:0 0 8px;max-width:78ch}
     if (A.getUTCMonth() === B.getUTCMonth()) return short(a) + '–' + B.getUTCDate() + ', ' + B.getUTCFullYear();
     return short(a) + '–' + short(b) + ', ' + B.getUTCFullYear();
   };
-  const daysUntil = (iso, today) => Math.round((parse(iso) - parse(today)) / DAY);
+  const daysUntil = (v) => Math.max(0, Math.ceil((at(v) - NOW) / DAY) - 1);
   const leftText = (n) => n === 0 ? 'due today' : n === 1 ? 'due tomorrow' : n + ' days left';
   const SOON = 14;
 
@@ -248,12 +259,12 @@ footer p{margin:0 0 8px;max-width:78ch}
     return;
   }
 
-  const today = todayAoE();
-  /* A call that was open at the last check closes by itself once its date has passed. */
+  /* Between updates a call moves on by itself once its date has passed. */
   const effective = (c) => {
-    if (c.status === 'open' && c.deadline && c.deadline < today) return 'closed';
-    if (c.status === 'commitment' && c.commitment_deadline && c.commitment_deadline < today) return 'closed';
-    return c.status;
+    if (c.status !== 'open' && c.status !== 'commitment') return c.status;
+    if (c.status === 'open' && c.deadline && !passed(c.deadline)) return 'open';
+    if (c.commitment_deadline && !passed(c.commitment_deadline)) return 'commitment';
+    return 'closed';
   };
   const list = data.conferences.slice().sort((a, b) => a.rank - b.rank);
   for (const c of list) c._eff = effective(c);
@@ -270,17 +281,17 @@ footer p{margin:0 0 8px;max-width:78ch}
   const items = [];
   for (const c of list) {
     if (c._eff === 'open') {
-      if (c.abstract_deadline && c.abstract_deadline >= today) items.push({ date: c.abstract_deadline, c, kind: 'abstract' });
+      if (c.abstract_deadline && !passed(c.abstract_deadline)) items.push({ date: c.abstract_deadline, c, kind: 'abstract' });
       items.push({ date: c.deadline, c, kind: c.abstract_deadline ? 'paper' : '' });
     } else if (c._eff === 'commitment') {
       items.push({ date: c.commitment_deadline, c, kind: 'commitment' });
     }
   }
-  items.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.c.rank - b.c.rank);
+  items.sort((a, b) => at(a.date) - at(b.date) || a.c.rank - b.c.rank);
 
   const openCount = list.filter((c) => c._eff === 'open' || c._eff === 'commitment').length;
   if (items.length) {
-    const n = daysUntil(items[0].date, today);
+    const n = daysUntil(items[0].date);
     const when = n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
     $('#now').textContent = openCount + (openCount === 1 ? ' call is' : ' calls are') + ' open. The nearest date is ' + short(items[0].date) + ', ' + when + '.';
   } else {
@@ -292,11 +303,11 @@ footer p{margin:0 0 8px;max-width:78ch}
   const agenda = $('#agenda');
   const months = new Map();
   for (const it of items) {
-    const key = it.date.slice(0, 7);
+    const d = day(it.date), key = d.slice(0, 7);
     if (!months.has(key)) months.set(key, new Map());
     const days = months.get(key);
-    if (!days.has(it.date)) days.set(it.date, []);
-    days.get(it.date).push(it);
+    if (!days.has(d)) days.set(d, []);
+    days.get(d).push(it);
   }
   if (!items.length) {
     agenda.append(el('p', { class: 'none-open' }, 'No call is open right now. A venue appears here as soon as its deadline is announced.'));
@@ -304,7 +315,7 @@ footer p{margin:0 0 8px;max-width:78ch}
   for (const [key, days] of months) {
     const ol = el('ol');
     for (const [date, its] of days) {
-      const n = daysUntil(date, today);
+      const n = Math.min(...its.map((it) => daysUntil(it.date)));
       ol.append(el('li', { class: 'day' + (n <= SOON ? ' soon' : '') },
         el('time', { class: 'num', datetime: date, title: full(date) + ', ' + leftText(n) }, Number(date.slice(8))),
         el('ul', null, its.map((it) => el('li', null,
@@ -321,7 +332,7 @@ footer p{margin:0 0 8px;max-width:78ch}
   })[c._eff];
 
   const leftSpan = (iso) => {
-    const n = daysUntil(iso, today);
+    const n = daysUntil(iso);
     return el('span', { class: 'left' + (n <= SOON ? ' soon' : '') }, leftText(n));
   };
 
@@ -338,13 +349,15 @@ footer p{margin:0 0 8px;max-width:78ch}
     const out = [];
     if (e === 'commitment') {
       out.push(el('strong', null, 'Commit by ' + full(c.commitment_deadline)));
+      if (clock(c.commitment_deadline)) out.push(el('span', { class: 'sub' }, clock(c.commitment_deadline)));
       out.push(el('span', { class: 'sub' }, leftSpan(c.commitment_deadline)));
       if (c.deadline) out.push(el('span', { class: 'sub' }, (c.deadline_note || 'Submission') + ' closed ' + short(c.deadline)));
     } else {
       out.push(el('strong', null, full(c.deadline)));
+      if (clock(c.deadline)) out.push(el('span', { class: 'sub' }, clock(c.deadline)));
       if (c.deadline_note) out.push(el('span', { class: 'sub' }, c.deadline_note));
       if (e === 'open') {
-        if (c.abstract_deadline && c.abstract_deadline >= today) {
+        if (c.abstract_deadline && !passed(c.abstract_deadline)) {
           out.push(el('span', { class: 'sub' }, 'Abstract ' + short(c.abstract_deadline) + ', ', leftSpan(c.abstract_deadline)));
         } else {
           out.push(el('span', { class: 'sub' }, leftSpan(c.deadline)));
@@ -353,7 +366,7 @@ footer p{margin:0 0 8px;max-width:78ch}
         out.push(el('span', { class: 'sub' }, 'Abstract ' + short(c.abstract_deadline)));
       }
     }
-    if (c.notification && c.notification >= today) out.push(el('span', { class: 'sub' }, 'Decisions ' + full(c.notification)));
+    if (c.notification && !passed(c.notification)) out.push(el('span', { class: 'sub' }, 'Decisions ' + full(c.notification)));
     return out;
   };
 
@@ -366,6 +379,12 @@ footer p{margin:0 0 8px;max-width:78ch}
     ];
   };
 
+  /* Rows that are not in the synced list say so, with the day someone last looked. */
+  const notesCell = (c) => [
+    c.notes ? el('span', null, c.notes) : null,
+    c.sync ? null : el('span', { class: 'by-hand' }, 'Updated by hand; last checked ' + full(c.checked) + '.')
+  ];
+
   const row = (c) => el('tr', { id: 'v-' + c.id, class: 'is-' + c._eff + (state.target === c.id ? ' is-target' : '') },
     el('td', { class: 'c-rank' }, c.rank),
     el('td', { class: 'c-venue' }, venueCell(c)),
@@ -374,13 +393,13 @@ footer p{margin:0 0 8px;max-width:78ch}
     el('td', { class: 'c-deadline', 'data-label': 'Paper deadline' }, deadlineCell(c)),
     el('td', { class: 'c-status', 'data-label': 'Status' }, el('span', { class: 'status' }, el('span', { class: 'dot', 'aria-hidden': 'true' }), statusLabel(c))),
     el('td', { class: 'c-conf', 'data-label': 'Conference' }, confCell(c)),
-    el('td', { class: 'c-notes' }, c.notes || '')
+    el('td', { class: 'c-notes' }, notesCell(c))
   );
 
   const byRank = (a, b) => a.rank - b.rank;
   const cmp = (x, y) => x < y ? -1 : x > y ? 1 : 0;
   const nextDate = (c) => {
-    if (c._eff === 'open') return c.abstract_deadline && c.abstract_deadline >= today ? c.abstract_deadline : c.deadline;
+    if (c._eff === 'open') return c.abstract_deadline && !passed(c.abstract_deadline) ? c.abstract_deadline : c.deadline;
     if (c._eff === 'commitment') return c.commitment_deadline;
     return null;
   };
@@ -390,7 +409,7 @@ footer p{margin:0 0 8px;max-width:78ch}
     deadline: (a, b) => {
       const ga = group(a), gb = group(b);
       if (ga !== gb) return ga - gb;
-      if (ga === 0) return cmp(nextDate(a), nextDate(b)) || byRank(a, b);
+      if (ga === 0) return at(nextDate(a)) - at(nextDate(b)) || byRank(a, b);
       if (ga === 2) return cmp(b.deadline || '', a.deadline || '') || byRank(a, b);
       return byRank(a, b);
     },

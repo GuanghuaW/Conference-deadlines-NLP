@@ -1,0 +1,426 @@
+{
+  "note": "Written by scripts/update.py: what the source said at the last update. Do not edit by hand.",
+  "source": "https://github.com/ccfddl/ccf-deadlines",
+  "entries": {
+    "acl": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2027-01-04",
+        "deadline_note": "ARR Submission",
+        "commitment_deadline": null,
+        "notification": "2027-05-07",
+        "start": "2027-08-20",
+        "end": "2027-08-22",
+        "dates_text": null,
+        "location": "Kyoto, Japan",
+        "url": "https://2027.aclweb.org/"
+      }
+    },
+    "aaai": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-07-21",
+        "deadline": "2026-07-28",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2026-11-30",
+        "start": "2027-02-16",
+        "end": "2027-02-23",
+        "dates_text": null,
+        "location": "Montréal, Québec, Canada",
+        "url": "https://aaai.org/conference/aaai/aaai-27/"
+      }
+    },
+    "naacl": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2026-10-12",
+        "deadline_note": "ARR Submission",
+        "commitment_deadline": "2026-12-23",
+        "notification": null,
+        "start": "2027-06-01",
+        "end": "2027-06-05",
+        "dates_text": null,
+        "location": "San Francisco, California, USA",
+        "url": "https://2027.naacl.org/"
+      }
+    },
+    "coling": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2026-10-12",
+        "deadline_note": null,
+        "commitment_deadline": "2026-12-23",
+        "notification": "2027-02-10",
+        "start": "2027-05-06",
+        "end": "2027-05-14",
+        "dates_text": "May 9–14 (in-person) and 6–7 (virtual), 2027",
+        "location": "Macau SAR, China / Online",
+        "url": "https://2027.coling-iccl.org/"
+      }
+    },
+    "ijcai": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2027-01-04",
+        "deadline": "2027-01-11",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-04-21",
+        "start": "2027-08-07",
+        "end": "2027-08-13",
+        "dates_text": null,
+        "location": "Kyoto, Japan",
+        "url": "https://2027.ijcai.org/"
+      }
+    },
+    "ecai": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2027-04-26",
+        "deadline": "2027-04-30",
+        "deadline_note": "Main track",
+        "commitment_deadline": null,
+        "notification": "2027-07-16",
+        "start": "2027-10-04",
+        "end": "2027-10-07",
+        "dates_text": null,
+        "location": "Athens, Greece",
+        "url": "https://ecai2027.org/"
+      }
+    },
+    "eacl": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2026-08-03",
+        "deadline_note": "ARR Submission",
+        "commitment_deadline": "2026-10-11",
+        "notification": null,
+        "start": "2027-03-10",
+        "end": "2027-03-12",
+        "dates_text": null,
+        "location": "Athens, Greece",
+        "url": "https://2027.eacl.org/"
+      }
+    },
+    "sigir": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2027-01-14",
+        "deadline": "2027-01-21",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-04-05",
+        "start": "2027-07-20",
+        "end": "2027-07-22",
+        "dates_text": null,
+        "location": "San Jose, California, USA",
+        "url": "https://sigir2027.org/"
+      }
+    },
+    "acmmm": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": null,
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": null,
+        "start": "2027-11-08",
+        "end": "2027-11-12",
+        "dates_text": null,
+        "location": "Hong Kong SAR, China",
+        "url": "https://2027.acmmm.org/"
+      }
+    },
+    "iclr": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-09-18",
+        "deadline": "2026-09-25",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2026-12-16",
+        "start": "2027-04-26",
+        "end": "2027-04-28",
+        "dates_text": null,
+        "location": "San Francisco, CA, USA",
+        "url": "https://iclr.cc/Conferences/2027"
+      }
+    },
+    "icml": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2027-01-14",
+        "deadline": "2027-01-22",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-05-03",
+        "start": "2027-08-02",
+        "end": "2027-08-04",
+        "dates_text": null,
+        "location": "Riocentro, Rio de Janeiro, Brazil",
+        "url": "https://icml.cc/Conferences/2027"
+      }
+    },
+    "cvpr": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-11-10",
+        "deadline": "2026-11-16",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-02-25",
+        "start": "2027-06-22",
+        "end": "2027-06-24",
+        "dates_text": null,
+        "location": "Seattle, WA, United States",
+        "url": "https://cvpr.thecvf.com/Conferences/2027"
+      }
+    },
+    "iccv": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": null,
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": null,
+        "start": "2027-10-05",
+        "end": "2027-10-07",
+        "dates_text": null,
+        "location": "Hong Kong, China",
+        "url": "https://iccv.thecvf.com/Conferences/2027"
+      }
+    },
+    "ecir": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-09-21",
+        "deadline": "2026-10-05",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2026-12-08",
+        "start": "2027-03-22",
+        "end": "2027-03-24",
+        "dates_text": null,
+        "location": "Southampton, UK",
+        "url": "https://ecir2027.co.uk/"
+      }
+    },
+    "icmr": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2027-01-31",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-04-01",
+        "start": "2027-06-07",
+        "end": "2027-06-10",
+        "dates_text": null,
+        "location": "Singapore",
+        "url": "https://www.icmr2027.org/"
+      }
+    },
+    "icme": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2026-12-30",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-03-24",
+        "start": "2027-07-13",
+        "end": "2027-07-17",
+        "dates_text": null,
+        "location": "Xiamen, China",
+        "url": "https://2027.ieeeicme.org/"
+      }
+    },
+    "fg": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-10-23",
+        "deadline": "2026-10-30",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2026-12-20",
+        "start": "2027-04-27",
+        "end": "2027-04-29",
+        "dates_text": null,
+        "location": "Marrakesh, Morocco",
+        "url": "https://fg2027.ieee-biometrics.org/"
+      }
+    },
+    "www": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-10-18",
+        "deadline": "2026-10-25",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-01-04",
+        "start": "2027-05-10",
+        "end": "2027-05-14",
+        "dates_text": null,
+        "location": "Dublin, Ireland",
+        "url": "https://www2027.thewebconf.org/"
+      }
+    },
+    "kdd": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-07-19",
+        "deadline": "2026-07-26",
+        "deadline_note": "1st round of 2 total rounds",
+        "commitment_deadline": null,
+        "notification": "2026-11-14",
+        "start": "2027-08-01",
+        "end": "2027-08-05",
+        "dates_text": null,
+        "location": "San Jose, California, USA",
+        "url": "https://kdd2027.kdd.org/"
+      }
+    },
+    "ecmlpkdd": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2027-03-05",
+        "deadline": "2027-03-12",
+        "deadline_note": "Research track",
+        "commitment_deadline": null,
+        "notification": "2027-05-26",
+        "start": "2027-08-30",
+        "end": "2027-09-03",
+        "dates_text": null,
+        "location": "Eindhoven, The Netherlands",
+        "url": "https://ecmlpkdd.org/2027/"
+      }
+    },
+    "wsdm": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-08-17",
+        "deadline": "2026-08-24",
+        "deadline_note": "Full Paper",
+        "commitment_deadline": null,
+        "notification": "2026-11-02",
+        "start": "2027-02-16",
+        "end": "2027-02-18",
+        "dates_text": null,
+        "location": "Cordis, Hong Kong SAR, China",
+        "url": "https://wsdm-conference.org/2027/"
+      }
+    },
+    "wacv": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2026-08-21",
+        "deadline": "2026-08-28",
+        "deadline_note": "Second round",
+        "commitment_deadline": null,
+        "notification": "2026-10-14",
+        "start": "2027-01-06",
+        "end": "2027-01-08",
+        "dates_text": null,
+        "location": "Disney Springs, Buena Vista, FL, USA",
+        "url": "https://wacv.thecvf.com/"
+      }
+    },
+    "chi": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2026-09-10",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2026-12-17",
+        "start": "2027-05-10",
+        "end": "2027-05-14",
+        "dates_text": null,
+        "location": "David L. Lawrence Convention Center, Pittsburgh, USA",
+        "url": "https://chi2027.acm.org/"
+      }
+    },
+    "icdm": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2027-06-06",
+        "deadline_note": "Full papers, tentative",
+        "commitment_deadline": null,
+        "notification": "2027-08-16",
+        "start": "2027-11-15",
+        "end": "2027-11-18",
+        "dates_text": null,
+        "location": "Brisbane, Australia",
+        "url": "https://icdm2027-website.onrender.com/"
+      }
+    },
+    "ijcnn": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2027-01-31",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-03-15",
+        "start": "2027-06-14",
+        "end": "2027-06-18",
+        "dates_text": null,
+        "location": "Cape Town, South Africa",
+        "url": "https://ijcnn.org/2027"
+      }
+    },
+    "mmm": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2026-08-30",
+        "deadline_note": "Regular papers",
+        "commitment_deadline": null,
+        "notification": "2026-10-19",
+        "start": "2027-01-05",
+        "end": "2027-01-08",
+        "dates_text": null,
+        "location": "Siem Reap, Cambodia",
+        "url": "https://www.mmm2027.net/"
+      }
+    },
+    "pakdd": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": null,
+        "deadline": "2026-12-04",
+        "deadline_note": null,
+        "commitment_deadline": null,
+        "notification": "2027-03-12",
+        "start": "2027-06-29",
+        "end": "2027-07-02",
+        "dates_text": null,
+        "location": "Wellington, New Zealand",
+        "url": "https://www.pakdd2027.org/"
+      }
+    },
+    "icpr": {
+      "edition": 2027,
+      "values": {
+        "abstract_deadline": "2027-03-01",
+        "deadline": "2027-03-08",
+        "deadline_note": "All dates tentative",
+        "commitment_deadline": null,
+        "notification": "2027-06-14",
+        "start": "2027-10-04",
+        "end": "2027-10-15",
+        "dates_text": "October 4–6 and 14–15, 2027",
+        "location": "Online",
+        "url": "https://www.icpr2027.com/"
+      }
+    }
+  }
+}

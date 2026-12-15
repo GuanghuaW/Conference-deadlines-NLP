@@ -8,20 +8,26 @@ Uses only the Python standard library.
 import datetime
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "conferences.json"
+STATE = ROOT / "data" / "sync-state.json"
 
 KEYS = [
     "id", "rank", "short", "name", "ccf", "icore", "edition", "status",
     "abstract_deadline", "deadline", "deadline_note", "commitment_deadline",
-    "notification", "start", "end", "dates_text", "location", "url", "notes", "checked",
+    "notification", "start", "end", "dates_text", "location", "url", "notes", "checked", "sync",
 ]
-DATE_KEYS = ["abstract_deadline", "deadline", "commitment_deadline", "notification", "start", "end", "checked"]
+# A deadline is a plain date (end of that day, Anywhere on Earth) or a local time with its UTC offset.
+DEADLINE_KEYS = ["abstract_deadline", "deadline", "commitment_deadline"]
+DATE_KEYS = ["notification", "start", "end", "checked"]
 STATUSES = {"open", "commitment", "closed", "tba", "none"}
 CCF = {None, "A", "B", "C"}
 ICORE = {None, "A*", "A", "B", "C"}
+EXACT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}[+-]\d{2}:\d{2}")
+SYNC = re.compile(r"ccfddl:[A-Za-z0-9_.+-]+/[A-Za-z0-9_.+-]+")
 
 
 def is_date(value):
@@ -30,6 +36,26 @@ def is_date(value):
         return len(value) == 10
     except (TypeError, ValueError):
         return False
+
+
+def is_deadline(value):
+    if is_date(value):
+        return True
+    if not isinstance(value, str) or not EXACT.fullmatch(value):
+        return False
+    try:
+        datetime.datetime.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
+def moment(value):
+    """When a deadline passes, in UTC."""
+    if len(value) == 10:
+        day = datetime.date.fromisoformat(value)
+        return datetime.datetime(day.year, day.month, day.day, tzinfo=datetime.timezone.utc) + datetime.timedelta(hours=36)
+    return datetime.datetime.fromisoformat(value).astimezone(datetime.timezone.utc)
 
 
 def main():
@@ -78,7 +104,12 @@ def main():
             problems.append(f"{where}: notes must be text (use an empty string for none)")
         if c["url"] is not None and not str(c["url"]).startswith("https://"):
             problems.append(f"{where}: url must start with https:// or be null")
+        if c["sync"] is not None and not (isinstance(c["sync"], str) and SYNC.fullmatch(c["sync"])):
+            problems.append(f"{where}: sync must be null or look like ccfddl:AI/acl")
 
+        for k in DEADLINE_KEYS:
+            if c[k] is not None and not is_deadline(c[k]):
+                problems.append(f"{where}: {k} = {c[k]!r} is neither YYYY-MM-DD nor YYYY-MM-DDTHH:MM+HH:MM")
         for k in DATE_KEYS:
             if c[k] is not None and not is_date(c[k]):
                 problems.append(f"{where}: {k} = {c[k]!r} is not a YYYY-MM-DD date")
@@ -89,12 +120,13 @@ def main():
             problems.append(f"{where}: start is after end")
         if (c["start"] is None) != (c["end"] is None):
             problems.append(f"{where}: give both start and end, or neither")
-        if is_date(c["abstract_deadline"]) and is_date(c["deadline"]) and c["abstract_deadline"] > c["deadline"]:
+        if is_deadline(c["abstract_deadline"]) and is_deadline(c["deadline"]) \
+                and moment(c["abstract_deadline"]) > moment(c["deadline"]):
             problems.append(f"{where}: abstract_deadline is after deadline")
 
-        if c["status"] in {"open", "closed"} and not is_date(c["deadline"]):
+        if c["status"] in {"open", "closed"} and not is_deadline(c["deadline"]):
             problems.append(f"{where}: status {c['status']} needs a deadline")
-        if c["status"] == "commitment" and not is_date(c["commitment_deadline"]):
+        if c["status"] == "commitment" and not is_deadline(c["commitment_deadline"]):
             problems.append(f"{where}: status commitment needs a commitment_deadline")
         if c["status"] == "tba" and c["deadline"] is not None:
             problems.append(f"{where}: status tba but a deadline is set (use open or closed)")
@@ -104,6 +136,14 @@ def main():
     ranks = sorted(seen_ranks)
     if ranks != list(range(1, len(confs) + 1)):
         problems.append("ranks must run 1..N without gaps")
+
+    if STATE.exists():
+        try:
+            state = json.loads(STATE.read_text(encoding="utf-8"))
+            if not isinstance(state.get("entries"), dict):
+                problems.append(f"{STATE.name}: 'entries' must be an object")
+        except json.JSONDecodeError as err:
+            problems.append(f"{STATE.name} is not valid JSON: {err}")
 
     if problems:
         print(f"{len(problems)} problem(s) in {DATA.name}:")

@@ -1,6 +1,6 @@
 {
   "title": "Conference deadlines",
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-15",
   "ranks": {
     "icore": "ICORE 2026",
     "ccf": "CCF 2026"
@@ -17,16 +17,17 @@
       "status": "open",
       "abstract_deadline": null,
       "deadline": "2027-01-04",
-      "deadline_note": "ARR cycle",
+      "deadline_note": "ARR Submission",
       "commitment_deadline": null,
-      "notification": null,
-      "start": "2027-08-17",
+      "notification": "2027-05-07",
+      "start": "2027-08-20",
       "end": "2027-08-22",
       "dates_text": null,
       "location": "Kyoto, Japan",
-      "url": "https://2027.aclweb.org/calls/main/",
-      "notes": "Submitted through ACL Rolling Review (January 2027 cycle); ACL's own commitment deadline is not announced yet. Hybrid; main conference Aug 20–22.",
-      "checked": "2026-12-05"
+      "url": "https://2027.aclweb.org/",
+      "notes": "Submitted through ACL Rolling Review. Hybrid.",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/acl"
     },
     {
       "id": "aaai",
@@ -41,14 +42,15 @@
       "deadline": "2026-07-28",
       "deadline_note": null,
       "commitment_deadline": null,
-      "notification": null,
+      "notification": "2026-11-30",
       "start": "2027-02-16",
       "end": "2027-02-23",
       "dates_text": null,
-      "location": "Montréal, Canada",
-      "url": null,
+      "location": "Montréal, Québec, Canada",
+      "url": "https://aaai.org/conference/aaai/aaai-27/",
       "notes": "AAAI-27. In-person; limit of 10 submissions per author.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/aaai"
     },
     {
       "id": "emnlp",
@@ -70,7 +72,8 @@
       "location": "Mexico or Central America (tentative)",
       "url": null,
       "notes": "Submitted through ACL Rolling Review. The 2026 edition used the ARR cycle due May 25, 2026.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": "ccfddl:AI/emnlp"
     },
     {
       "id": "naacl",
@@ -83,16 +86,17 @@
       "status": "commitment",
       "abstract_deadline": null,
       "deadline": "2026-10-12",
-      "deadline_note": "ARR cycle",
+      "deadline_note": "ARR Submission",
       "commitment_deadline": "2026-12-23",
       "notification": "2027-02-10",
       "start": "2027-06-01",
       "end": "2027-06-05",
       "dates_text": null,
-      "location": "San Francisco, USA",
-      "url": "https://2027.naacl.org/calls/main_conference_papers/",
-      "notes": "Only papers that already have ARR reviews can still be committed; meta-reviews are released Dec 18, 2026. Shares the ARR cycle with COLING 2027, so one of the two must be named the primary venue. Hybrid.",
-      "checked": "2026-12-05"
+      "location": "San Francisco, California, USA",
+      "url": "https://2027.naacl.org/",
+      "notes": "Commitment is for papers that already have ARR reviews. Shares its ARR cycle with COLING 2027, so one of the two must be named the primary venue. Hybrid.",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/naacl"
     },
     {
       "id": "coling",
@@ -108,13 +112,14 @@
       "deadline_note": "ARR cycle",
       "commitment_deadline": "2026-12-23",
       "notification": "2027-02-10",
-      "start": "2027-05-09",
+      "start": "2027-05-06",
       "end": "2027-05-14",
-      "dates_text": null,
-      "location": "Macau, China",
-      "url": "https://www.aclweb.org/portal/node/14596",
-      "notes": "Only papers that already have ARR reviews can still be committed. Shares the ARR cycle with NAACL 2027, so only one can be the primary venue. The main conference is listed as in-person only, with a separate virtual conference for online presentations on May 6–7, 2027.",
-      "checked": "2026-12-05"
+      "dates_text": "May 9–14 (in-person) and 6–7 (virtual), 2027",
+      "location": "Macau SAR, China / Online",
+      "url": "https://2027.coling-iccl.org/",
+      "notes": "Commitment is for papers that already have ARR reviews. Shares its ARR cycle with NAACL 2027, so only one of the two can be the primary venue.",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/coling"
     },
     {
       "id": "ijcai",
@@ -134,9 +139,10 @@
       "end": "2027-08-13",
       "dates_text": null,
       "location": "Kyoto, Japan",
-      "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+      "url": "https://2027.ijcai.org/",
       "notes": "USD 100 fee per submission unless it is a 'primary paper' (no author appears on another submission); payment due Jan 18, 2027. 7 pages plus 2 for references. An author has to present in person. Satellite event in Hengqin, China, Aug 15–17.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/ijcai"
     },
     {
       "id": "ecai",
@@ -147,18 +153,19 @@
       "icore": "A",
       "edition": 2027,
       "status": "open",
-      "abstract_deadline": null,
-      "deadline": "2027-04-14",
-      "deadline_note": null,
+      "abstract_deadline": "2027-04-26",
+      "deadline": "2027-04-30",
+      "deadline_note": "Main track",
       "commitment_deadline": null,
-      "notification": "2027-07-15",
-      "start": "2027-10-02",
+      "notification": "2027-07-16",
+      "start": "2027-10-04",
       "end": "2027-10-07",
       "dates_text": null,
       "location": "Athens, Greece",
-      "url": null,
-      "notes": "Phase-1 notification May 15, 2027.",
-      "checked": "2026-12-05"
+      "url": "https://ecai2027.org/",
+      "notes": "Two-phase review: phase-1 notification Jun 11, 2027, author response Jun 26–30. Pre-conference events start Oct 2.",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/ecai"
     },
     {
       "id": "neurips",
@@ -180,7 +187,8 @@
       "location": "Europe (city not announced)",
       "url": null,
       "notes": "2026 edition: abstracts May 4, papers May 6, 2026.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": "ccfddl:AI/nips"
     },
     {
       "id": "eacl",
@@ -193,16 +201,17 @@
       "status": "closed",
       "abstract_deadline": null,
       "deadline": "2026-08-03",
-      "deadline_note": "ARR cycle",
-      "commitment_deadline": null,
+      "deadline_note": "ARR Submission",
+      "commitment_deadline": "2026-10-11",
       "notification": null,
-      "start": "2027-03-09",
-      "end": "2027-03-14",
+      "start": "2027-03-10",
+      "end": "2027-03-12",
       "dates_text": null,
       "location": "Athens, Greece",
-      "url": null,
-      "notes": "ARR August 2026 cycle; commitment closed Oct 11, 2026.",
-      "checked": "2026-12-05"
+      "url": "https://2027.eacl.org/",
+      "notes": "Submitted through ACL Rolling Review (August 2026 cycle).",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/eacl"
     },
     {
       "id": "sigir",
@@ -218,13 +227,14 @@
       "deadline_note": null,
       "commitment_deadline": null,
       "notification": "2027-04-05",
-      "start": "2027-07-18",
-      "end": "2027-07-24",
+      "start": "2027-07-20",
+      "end": "2027-07-22",
       "dates_text": null,
-      "location": "San Jose, USA",
-      "url": null,
+      "location": "San Jose, California, USA",
+      "url": "https://sigir2027.org/",
       "notes": "In-person, with a satellite venue in Tianjin, China. Separate resource and reproducibility tracks.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:DB/sigir"
     },
     {
       "id": "acmmm",
@@ -243,10 +253,11 @@
       "start": "2027-11-08",
       "end": "2027-11-12",
       "dates_text": null,
-      "location": "Hong Kong, China",
-      "url": null,
-      "notes": "Organisers are targeting an April deadline. 2026 edition: abstracts Mar 25, papers Apr 1, 2026.",
-      "checked": "2026-12-05"
+      "location": "Hong Kong SAR, China",
+      "url": "https://2027.acmmm.org/",
+      "notes": "2026 edition: abstracts Mar 25, papers Apr 1, 2026.",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:CG/mm"
     },
     {
       "id": "cikm",
@@ -268,7 +279,8 @@
       "location": "Sydney, Australia",
       "url": null,
       "notes": "2026 edition: abstracts May 16, papers May 23, 2026.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": "ccfddl:DB/cikm"
     },
     {
       "id": "iclr",
@@ -285,12 +297,13 @@
       "commitment_deadline": null,
       "notification": "2026-12-16",
       "start": "2027-04-26",
-      "end": "2027-04-30",
+      "end": "2027-04-28",
       "dates_text": null,
-      "location": "San Francisco, USA (unconfirmed)",
-      "url": null,
-      "notes": "ICLR's own dates page still lists the location as to be announced; deadline trackers give San Francisco.",
-      "checked": "2026-12-05"
+      "location": "San Francisco, CA, USA",
+      "url": "https://iclr.cc/Conferences/2027",
+      "notes": "",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/iclr"
     },
     {
       "id": "icml",
@@ -306,13 +319,14 @@
       "deadline_note": null,
       "commitment_deadline": null,
       "notification": "2027-05-03",
-      "start": "2027-07-31",
-      "end": "2027-08-06",
+      "start": "2027-08-02",
+      "end": "2027-08-04",
       "dates_text": null,
-      "location": "Rio de Janeiro, Brazil",
-      "url": "https://icml.cc/Conferences/2027/CallForPapers",
+      "location": "Riocentro, Rio de Janeiro, Brazil",
+      "url": "https://icml.cc/Conferences/2027",
       "notes": "First-stage rejections Feb 23, 2027. Every paper must name an eligible author as reciprocal reviewer (at most 6 papers each); authors who are not eligible can be on at most 2 submissions, and nobody on more than 20. Held in person, but attending is optional for accepted authors.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/icml"
     },
     {
       "id": "cvpr",
@@ -327,14 +341,15 @@
       "deadline": "2026-11-16",
       "deadline_note": null,
       "commitment_deadline": null,
-      "notification": null,
-      "start": "2027-06-20",
+      "notification": "2027-02-25",
+      "start": "2027-06-22",
       "end": "2027-06-24",
       "dates_text": null,
-      "location": "Seattle, USA",
-      "url": null,
+      "location": "Seattle, WA, United States",
+      "url": "https://cvpr.thecvf.com/Conferences/2027",
       "notes": "The earlier date was paper registration.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/cvpr"
     },
     {
       "id": "iccv",
@@ -350,13 +365,14 @@
       "deadline_note": null,
       "commitment_deadline": null,
       "notification": null,
-      "start": "2027-10-02",
-      "end": "2027-10-08",
+      "start": "2027-10-05",
+      "end": "2027-10-07",
       "dates_text": null,
       "location": "Hong Kong, China",
-      "url": null,
-      "notes": "Held in odd years only. Trackers estimate an early-March 2027 deadline (the 2025 edition used Mar 7, 2025).",
-      "checked": "2026-12-05"
+      "url": "https://iccv.thecvf.com/Conferences/2027",
+      "notes": "Held in odd years only. The 2025 edition's deadline was Mar 7, 2025.",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/iccv"
     },
     {
       "id": "eccv",
@@ -377,8 +393,9 @@
       "dates_text": null,
       "location": null,
       "url": null,
-      "notes": "Held in even years only. 2026 edition: deadline Mar 5, 2026; Sep 8–13, 2026, Malmö, Sweden. Nothing announced yet for 2028.",
-      "checked": "2026-12-05"
+      "notes": "Held in even years only. 2026 edition: deadline Mar 5, 2026; Sep 8–13, 2026, Malmö, Sweden.",
+      "checked": "2026-12-05",
+      "sync": "ccfddl:AI/eccv"
     },
     {
       "id": "ijcnlp",
@@ -399,8 +416,9 @@
       "dates_text": null,
       "location": null,
       "url": null,
-      "notes": "Runs jointly as AACL-IJCNLP; no 2027 edition has been announced so far. 2026 edition: ARR cycle due May 25, 2026; Nov 6–10, 2026, Hengqin, China.",
-      "checked": "2026-12-05"
+      "notes": "Runs jointly as AACL-IJCNLP. 2026 edition: ARR cycle due May 25, 2026; Nov 6–10, 2026, Hengqin, China.",
+      "checked": "2026-12-05",
+      "sync": "ccfddl:AI/ijcnlp"
     },
     {
       "id": "inlg",
@@ -422,7 +440,8 @@
       "location": null,
       "url": null,
       "notes": "2026 edition: deadline Jul 15, 2026 (ARR commitment Aug 5); Oct 17–21, 2026, Utrecht, Netherlands.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": null
     },
     {
       "id": "lrec",
@@ -443,8 +462,9 @@
       "dates_text": null,
       "location": null,
       "url": null,
-      "notes": "Biennial. 2026 edition: deadline Oct 17, 2025; May 11–16, 2026, Palma, Spain. Next edition is 2028 (host not announced).",
-      "checked": "2026-12-05"
+      "notes": "Held in even years only. 2026 edition: deadline Oct 17, 2025; May 11–16, 2026, Palma, Spain.",
+      "checked": "2026-12-05",
+      "sync": null
     },
     {
       "id": "ecir",
@@ -459,14 +479,15 @@
       "deadline": "2026-10-05",
       "deadline_note": null,
       "commitment_deadline": null,
-      "notification": null,
-      "start": "2027-03-21",
-      "end": "2027-03-25",
+      "notification": "2026-12-08",
+      "start": "2027-03-22",
+      "end": "2027-03-24",
       "dates_text": null,
       "location": "Southampton, UK",
-      "url": null,
+      "url": "https://ecir2027.co.uk/",
       "notes": "Short papers were due Oct 12, 2026. In-person.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:DB/ecir"
     },
     {
       "id": "icmr",
@@ -486,9 +507,10 @@
       "end": "2027-06-10",
       "dates_text": null,
       "location": "Singapore",
-      "url": null,
+      "url": "https://www.icmr2027.org/",
       "notes": "One deadline for full and short papers.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:CG/icmr"
     },
     {
       "id": "icme",
@@ -503,14 +525,15 @@
       "deadline": "2026-12-30",
       "deadline_note": null,
       "commitment_deadline": null,
-      "notification": null,
+      "notification": "2027-03-24",
       "start": "2027-07-13",
       "end": "2027-07-17",
       "dates_text": null,
       "location": "Xiamen, China",
       "url": "https://2027.ieeeicme.org/",
       "notes": "Organisers have not stated a time zone for the deadline.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:CG/icme"
     },
     {
       "id": "nlpcc",
@@ -532,7 +555,8 @@
       "location": null,
       "url": null,
       "notes": "Not in the ICORE list. 2026 edition: deadline May 26, 2026; early Nov 2026, Macau. A different conference (Natural Language Processing and Cognitive Computing) uses the same acronym, so check the organiser.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": "ccfddl:AI/nlpcc"
     },
     {
       "id": "pricai",
@@ -554,7 +578,8 @@
       "location": null,
       "url": null,
       "notes": "2026 edition: deadline Jun 27, 2026; Nov 17–20, 2026, Guangzhou, China.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": "ccfddl:AI/pricai"
     },
     {
       "id": "assets",
@@ -576,7 +601,8 @@
       "location": "Tokyo, Japan (Miraikan)",
       "url": null,
       "notes": "2026 edition: deadline Apr 22, 2026; Oct 25–28, 2026, Porto, Portugal.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": "ccfddl:HI/assets"
     },
     {
       "id": "aies",
@@ -598,7 +624,8 @@
       "location": null,
       "url": null,
       "notes": "2026 edition: deadline May 14, 2026; Oct 12–14, 2026, Malmö, Sweden.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": null
     },
     {
       "id": "bmvc",
@@ -620,7 +647,8 @@
       "location": null,
       "url": null,
       "notes": "2026 edition: deadline May 22, 2026; Nov 23–26, 2026, Lancaster, UK.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "sync": "ccfddl:AI/bmvc"
     },
     {
       "id": "fg",
@@ -631,18 +659,19 @@
       "icore": "B",
       "edition": 2027,
       "status": "closed",
-      "abstract_deadline": "2026-10-02",
-      "deadline": "2026-10-09",
+      "abstract_deadline": "2026-10-23",
+      "deadline": "2026-10-30",
       "deadline_note": null,
       "commitment_deadline": null,
-      "notification": null,
-      "start": "2027-04-26",
-      "end": "2027-04-30",
+      "notification": "2026-12-20",
+      "start": "2027-04-27",
+      "end": "2027-04-29",
       "dates_text": null,
-      "location": "Marrakech, Morocco",
-      "url": null,
+      "location": "Marrakesh, Morocco",
+      "url": "https://fg2027.ieee-biometrics.org/",
       "notes": "Single submission round.",
-      "checked": "2026-12-05"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/fg"
     },
     {
       "id": "conll",
@@ -663,8 +692,9 @@
       "dates_text": null,
       "location": null,
       "url": null,
-      "notes": "2026 edition: direct submissions only, deadline Feb 19, 2026; Jul 3–4, 2026, San Diego (with ACL). Trackers project about Feb 19, 2027.",
-      "checked": "2026-12-05"
+      "notes": "2026 edition: direct submissions only, deadline Feb 19, 2026; Jul 3–4, 2026, San Diego (with ACL).",
+      "checked": "2026-12-05",
+      "sync": "ccfddl:AI/conll"
     },
     {
       "id": "www",
@@ -684,9 +714,10 @@
       "end": "2027-05-14",
       "dates_text": null,
       "location": "Dublin, Ireland",
-      "url": null,
+      "url": "https://www2027.thewebconf.org/",
       "notes": "",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:MX/www"
     },
     {
       "id": "kdd",
@@ -705,10 +736,11 @@
       "start": "2027-08-01",
       "end": "2027-08-05",
       "dates_text": null,
-      "location": "San Jose, USA",
-      "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
+      "location": "San Jose, California, USA",
+      "url": "https://kdd2027.kdd.org/",
       "notes": "Research track, second cycle. Limit of 5 submissions per author this cycle, and 1 for authors who have never published at a top-tier venue. The first cycle closed Jul 26, 2026.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:DB/sigkdd"
     },
     {
       "id": "ecmlpkdd",
@@ -718,19 +750,20 @@
       "ccf": "B",
       "icore": "A",
       "edition": 2027,
-      "status": "tba",
-      "abstract_deadline": null,
-      "deadline": null,
-      "deadline_note": null,
+      "status": "open",
+      "abstract_deadline": "2027-03-05",
+      "deadline": "2027-03-12",
+      "deadline_note": "Research track",
       "commitment_deadline": null,
-      "notification": null,
+      "notification": "2027-05-26",
       "start": "2027-08-30",
       "end": "2027-09-03",
       "dates_text": null,
-      "location": "Eindhoven, Netherlands",
+      "location": "Eindhoven, The Netherlands",
       "url": "https://ecmlpkdd.org/2027/",
-      "notes": "2026 edition: abstracts Mar 5, papers Mar 12, 2026. The official site (updated Dec 9, 2026) gives Aug 30–Sep 3, while earlier listings showed Sep 20–24, so re-check the dates.",
-      "checked": "2026-12-09"
+      "notes": "",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:DB/pkdd"
     },
     {
       "id": "wsdm",
@@ -743,16 +776,17 @@
       "status": "closed",
       "abstract_deadline": "2026-08-17",
       "deadline": "2026-08-24",
-      "deadline_note": null,
+      "deadline_note": "Full Paper",
       "commitment_deadline": null,
       "notification": "2026-11-02",
-      "start": "2027-02-15",
-      "end": "2027-02-19",
+      "start": "2027-02-16",
+      "end": "2027-02-18",
       "dates_text": null,
-      "location": "Hong Kong, China",
-      "url": null,
+      "location": "Cordis, Hong Kong SAR, China",
+      "url": "https://wsdm-conference.org/2027/",
       "notes": "Main-track papers are also considered for a Findings track.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:DB/wsdm"
     },
     {
       "id": "wacv",
@@ -763,18 +797,19 @@
       "icore": "A",
       "edition": 2027,
       "status": "closed",
-      "abstract_deadline": null,
+      "abstract_deadline": "2026-08-21",
       "deadline": "2026-08-28",
-      "deadline_note": "Round 2",
+      "deadline_note": "Second round",
       "commitment_deadline": null,
-      "notification": null,
-      "start": "2027-01-04",
+      "notification": "2026-10-14",
+      "start": "2027-01-06",
       "end": "2027-01-08",
       "dates_text": null,
-      "location": "Orlando, USA (Disney Springs)",
-      "url": "https://wacv.thecvf.com/Conferences/2027/Dates",
+      "location": "Disney Springs, Buena Vista, FL, USA",
+      "url": "https://wacv.thecvf.com/",
       "notes": "Two rounds: Round 1 closed Jun 26, 2026 and Round 2 on Aug 28, 2026.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/wacv"
     },
     {
       "id": "chi",
@@ -793,10 +828,11 @@
       "start": "2027-05-10",
       "end": "2027-05-14",
       "dates_text": null,
-      "location": "Pittsburgh, USA",
+      "location": "David L. Lawrence Convention Center, Pittsburgh, USA",
       "url": "https://chi2027.acm.org/",
       "notes": "Papers had no abstract deadline. Posters (up to 4 pages) stay open until Jan 21, 2027.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:HI/chi"
     },
     {
       "id": "icdm",
@@ -806,19 +842,20 @@
       "ccf": "B",
       "icore": "A*",
       "edition": 2027,
-      "status": "tba",
+      "status": "open",
       "abstract_deadline": null,
-      "deadline": null,
-      "deadline_note": null,
+      "deadline": "2027-06-06",
+      "deadline_note": "Full papers, tentative",
       "commitment_deadline": null,
-      "notification": null,
+      "notification": "2027-08-16",
       "start": "2027-11-15",
       "end": "2027-11-18",
       "dates_text": null,
       "location": "Brisbane, Australia",
-      "url": null,
-      "notes": "Deadline trackers list Jun 6, 2027 (the 2026 edition also closed on Jun 6), but no official 2027 call was found when checked on Dec 9, 2026. Dates and city are from trackers and event listings. Triple-blind review; 10 pages.",
-      "checked": "2026-12-09"
+      "url": "https://icdm2027-website.onrender.com/",
+      "notes": "The source marks the 2027 dates as tentative. The 2026 edition also closed on Jun 6.",
+      "checked": "2026-12-15",
+      "sync": "ccfddl:DB/icdm"
     },
     {
       "id": "aied",
@@ -840,7 +877,8 @@
       "location": "Adelaide, Australia",
       "url": "https://aied-conference.com/2027",
       "notes": "Part of the Festival of Learning 2027, together with EDM and Learning @ Scale.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-09",
+      "sync": null
     },
     {
       "id": "ijcnn",
@@ -860,9 +898,10 @@
       "end": "2027-06-18",
       "dates_text": null,
       "location": "Cape Town, South Africa",
-      "url": "https://confcats-siteplex.s3.amazonaws.com/ijcnn/files/ijcnn27-cfp_web-16.pdf",
+      "url": "https://ijcnn.org/2027",
       "notes": "Papers are at most 6 pages in IEEE two-column format.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/ijcnn"
     },
     {
       "id": "icmi",
@@ -884,7 +923,8 @@
       "location": null,
       "url": "https://icmi.acm.org/",
       "notes": "2026 edition: abstracts Apr 13, papers Apr 23, 2026; Oct 5–9, 2026, Naples, Italy.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-09",
+      "sync": "ccfddl:HI/icmi"
     },
     {
       "id": "mmm",
@@ -896,17 +936,18 @@
       "edition": 2027,
       "status": "closed",
       "abstract_deadline": null,
-      "deadline": "2026-08-16",
-      "deadline_note": null,
+      "deadline": "2026-08-30",
+      "deadline_note": "Regular papers",
       "commitment_deadline": null,
-      "notification": "2026-10-16",
+      "notification": "2026-10-19",
       "start": "2027-01-05",
       "end": "2027-01-08",
       "dates_text": null,
       "location": "Siem Reap, Cambodia",
-      "url": null,
+      "url": "https://www.mmm2027.net/",
       "notes": "",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:CG/mmm"
     },
     {
       "id": "doceng",
@@ -928,7 +969,8 @@
       "location": "Calgary, Canada",
       "url": "https://doceng.org/doceng2026",
       "notes": "Usually held in late August or early September. 2026 edition: full papers Apr 21, short papers Jun 9, 2026; Aug 25–28, 2026, Fribourg, Switzerland.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-09",
+      "sync": null
     },
     {
       "id": "aime",
@@ -950,7 +992,8 @@
       "location": "Amsterdam, Netherlands",
       "url": "https://easychair.org/cfp/aime2027",
       "notes": "Full papers up to 10 pages, short papers up to 5. Main conference Jul 6–7.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-09",
+      "sync": null
     },
     {
       "id": "pakdd",
@@ -962,17 +1005,18 @@
       "edition": 2027,
       "status": "closed",
       "abstract_deadline": null,
-      "deadline": "2026-11-20",
+      "deadline": "2026-12-04",
       "deadline_note": null,
       "commitment_deadline": null,
-      "notification": "2027-02-26",
+      "notification": "2027-03-12",
       "start": "2027-06-29",
       "end": "2027-07-02",
       "dates_text": null,
       "location": "Wellington, New Zealand",
-      "url": null,
+      "url": "https://www.pakdd2027.org/",
       "notes": "In-person only.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:DB/pakdd"
     },
     {
       "id": "icpr",
@@ -983,18 +1027,19 @@
       "icore": "B",
       "edition": 2027,
       "status": "open",
-      "abstract_deadline": null,
-      "deadline": "2027-03-01",
-      "deadline_note": "Tentative",
+      "abstract_deadline": "2027-03-01",
+      "deadline": "2027-03-08",
+      "deadline_note": "All dates tentative",
       "commitment_deadline": null,
-      "notification": null,
+      "notification": "2027-06-14",
       "start": "2027-10-04",
       "end": "2027-10-15",
-      "dates_text": "Oct 4–6 and 14–15, 2027",
-      "location": "Virtual",
-      "url": null,
+      "dates_text": "October 4–6 and 14–15, 2027",
+      "location": "Online",
+      "url": "https://www.icpr2027.com/",
       "notes": "The 2027 edition is a new online-only ICPR (ICPRv), held between the in-person 2026 conference in Lyon and the 2028 one (listed for Sydney). Review is single-blind.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-15",
+      "sync": "ccfddl:AI/icpr"
     },
     {
       "id": "accv",
@@ -1015,8 +1060,9 @@
       "dates_text": null,
       "location": null,
       "url": null,
-      "notes": "Biennial, held in even years. 2026 edition: deadline Jul 3, 2026; Dec 14–18, 2026, Osaka, Japan. Next edition is 2028.",
-      "checked": "2026-12-09"
+      "notes": "Held in even years only. 2026 edition: deadline Jul 5, 2026; Dec 16–18, 2026, Osaka, Japan.",
+      "checked": "2026-12-09",
+      "sync": "ccfddl:AI/accv"
     },
     {
       "id": "iconip",
@@ -1037,8 +1083,9 @@
       "dates_text": null,
       "location": null,
       "url": null,
-      "notes": "Expected in late November 2027. 2026 edition: deadline May 31, 2026 (extended); Nov 23–27, 2026, Melbourne, Australia.",
-      "checked": "2026-12-09"
+      "notes": "2026 edition: deadline May 31, 2026 (extended); Nov 23–27, 2026, Melbourne, Australia.",
+      "checked": "2026-12-09",
+      "sync": "ccfddl:AI/iconip"
     },
     {
       "id": "ictai",
@@ -1060,7 +1107,8 @@
       "location": null,
       "url": null,
       "notes": "2026 edition: deadline Jun 30, 2026 (extended to Jul 22); Nov 2–4, 2026, Boca Raton, USA, in-person only.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-09",
+      "sync": "ccfddl:AI/ictai"
     },
     {
       "id": "edm",
@@ -1082,7 +1130,8 @@
       "location": "Adelaide, Australia",
       "url": "https://educationaldatamining.org/edm2027/",
       "notes": "Deadlines come from an event listing; confirm on EDM's Important Dates page. Journal-track (JEDM) cut-off Jan 15, 2027. Shares the Festival of Learning 2027 with AIED.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-09",
+      "sync": null
     },
     {
       "id": "nldb",
@@ -1104,7 +1153,8 @@
       "location": null,
       "url": null,
       "notes": "2026 edition: deadline Feb 20, 2026 (extended); Jun 17–19, 2026, Trondheim, Norway. Springer LNCS proceedings.",
-      "checked": "2026-12-09"
+      "checked": "2026-12-09",
+      "sync": null
     }
   ]
 }

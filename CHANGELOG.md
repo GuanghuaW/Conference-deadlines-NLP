@@ -1,6 +1,27 @@
 # Change log
 
-Newest first. One section per update.
+Newest first. The weekly update adds a section whenever a date changes.
+
+## 2026-12-15
+
+- The dates now update by themselves. A GitHub Actions workflow runs every Monday and
+  copies new and changed dates from the ccf-deadlines list. 42 of the 50 venues are in
+  that list; INLG, LREC, AIES, AIED, DocEng, AIME, EDM and NLDB are still updated by hand
+  and are marked as such on the page.
+- First comparison with that list. Dates that moved:
+  - ECAI 2027: papers are due Apr 30, 2027 and abstracts Apr 26 (was Apr 14); decisions Jul 16.
+  - ECML PKDD 2027: the research-track call is out, with abstracts due Mar 5 and papers Mar 12, 2027.
+  - ICDM 2027: papers are due Jun 6, 2027; the list marks the date as tentative.
+  - ICPR 2027: papers are due Mar 8, 2027 after registration by Mar 1 (was Mar 1).
+  - FG 2027, MMM 2027 and PAKDD 2027: the list has later deadlines than this page had
+    (Oct 30, Aug 30 and Dec 4, 2026). All three calls are closed.
+  - EACL 2027: commitment deadline Oct 11, 2026 added.
+- Conference dates now give the main-conference days, as the list does. Most venues gained
+  a link and a decision date.
+- KDD 2027 keeps its second cycle (abstracts Jan 18, papers Jan 25, 2027) from the official
+  call, because the list has only the first cycle so far.
+- Deadlines that do not end at midnight Anywhere on Earth can now carry their own time and
+  zone, and the page counts down to that exact moment.
 
 ## 2026-12-10
 
